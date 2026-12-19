@@ -15,21 +15,72 @@
       background: #111;
       color: #eee;
       font-family: system-ui, sans-serif;
+      padding: 16px;
+      box-sizing: border-box;
     }
     h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 16px; }
-    video {
+    .wrap {
       width: min(90vw, 960px);
+    }
+    video {
+      width: 100%;
       border-radius: 10px;
       background: #000;
       box-shadow: 0 8px 30px rgba(0,0,0,.5);
+      display: block;
+    }
+    .tip {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #aaa;
+      text-align: center;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #2d7ff9;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
   <h1>教程视频</h1>
-  <video controls preload="metadata">
-    <source src="jiaocheng.mp4" type="video/mp4">
-    你的浏览器不支持视频播放。
-  </video>
+  <div class="wrap">
+    <!-- preload="none" 防止一开始死命加载；playsinline 兼容手机 -->
+    <video id="v" controls playsinline preload="none" poster="">
+      <source src="jiaocheng.mp4" type="video/mp4">
+      你的浏览器不支持视频播放。
+    </video>
+
+    <div class="tip" id="tip">如果一直转圈，请点下面按钮直接打开视频</div>
+    <a class="btn" href="jiaocheng.mp4" target="_blank" rel="noopener">直接打开视频文件</a>
+  </div>
+
+  <script>
+    const v = document.getElementById('v');
+    const tip = document.getElementById('tip');
+
+    v.addEventListener('error', function () {
+      tip.textContent = '视频加载失败：可能是编码不兼容（需 H.264）或文件过大/路径不对。';
+    });
+
+    v.addEventListener('stalled', function () {
+      tip.textContent = '加载卡住了，可能是网络较慢或文件过大，可尝试直接打开文件。';
+    });
+
+    v.addEventListener('waiting', function () {
+      tip.textContent = '缓冲中……';
+    });
+
+    v.addEventListener('canplay', function () {
+      tip.textContent = '视频已准备好，点击播放。';
+    });
+  </script>
 </body>
 </html>
