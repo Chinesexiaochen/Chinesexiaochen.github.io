@@ -18,7 +18,11 @@
       padding: 16px;
       box-sizing: border-box;
     }
-    h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 16px; }
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
     .wrap {
       width: min(92vw, 900px);
       text-align: center;
@@ -36,17 +40,28 @@
       color: #aaa;
       line-height: 1.5;
     }
+    .btn-group {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
     .btn {
       display: inline-block;
-      margin-top: 14px;
       padding: 12px 22px;
       border-radius: 10px;
       background: #2d7ff9;
       color: #fff;
       text-decoration: none;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       box-shadow: 0 4px 14px rgba(45,127,249,.35);
+    }
+    .btn.secondary {
+      background: #333;
+      box-shadow: none;
+      border: 1px solid #555;
     }
     .btn:active {
       transform: scale(.98);
@@ -57,14 +72,20 @@
   <h1>教程视频</h1>
   <div class="wrap">
     <video id="v" controls playsinline preload="metadata">
-      <source src="jiaocheng.mp4" type="video/mp4">
+      <source src="https://videotourl.com/videos/1797698831684-541d82a9-7031-46c6-ac19-ea15bc0ae9d5.mp4" type="video/mp4">
       你的浏览器不支持视频播放。
     </video>
 
-    <div class="tip">在线看如果卡，直接点下面按钮下载到手机本地再看</div>
+    <div class="tip">如果在线播放卡顿，可点击下方按钮下载到本地观看</div>
 
-    <!-- download 属性会触发浏览器直接下载 -->
-    <a class="btn" href="jiaocheng.mp4" download="jiaocheng.mp4">下载视频到本地</a>
+    <div class="btn-group">
+      <a class="btn" href="https://videotourl.com/videos/1797698831684-541d82a9-7031-46c6-ac19-ea15bc0ae9d5.mp4" download="jiaocheng.mp4">
+        下载视频到本地
+      </a>
+      <a class="btn secondary" href="https://videotourl.com/videos/1797698831684-541d82a9-7031-46c6-ac19-ea15bc0ae9d5.mp4" target="_blank" rel="noopener">
+        新窗口打开原视频
+      </a>
+    </div>
   </div>
 </body>
 </html>
