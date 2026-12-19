@@ -20,7 +20,8 @@
     }
     h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 16px; }
     .wrap {
-      width: min(90vw, 960px);
+      width: min(92vw, 900px);
+      text-align: center;
     }
     video {
       width: 100%;
@@ -33,54 +34,37 @@
       margin-top: 12px;
       font-size: 13px;
       color: #aaa;
-      text-align: center;
       line-height: 1.5;
-      word-break: break-all;
     }
     .btn {
       display: inline-block;
-      margin-top: 10px;
-      padding: 8px 14px;
-      border-radius: 8px;
+      margin-top: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
       background: #2d7ff9;
       color: #fff;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(45,127,249,.35);
+    }
+    .btn:active {
+      transform: scale(.98);
     }
   </style>
 </head>
 <body>
   <h1>教程视频</h1>
   <div class="wrap">
-    <!-- preload="none" 防止一开始死命加载；playsinline 兼容手机 -->
-    <video id="v" controls playsinline preload="none" poster="">
+    <video id="v" controls playsinline preload="metadata">
       <source src="jiaocheng.mp4" type="video/mp4">
       你的浏览器不支持视频播放。
     </video>
 
-    <div class="tip" id="tip">如果一直转圈，请点下面按钮直接打开视频</div>
-    <a class="btn" href="jiaocheng.mp4" target="_blank" rel="noopener">直接打开视频文件</a>
+    <div class="tip">在线看如果卡，直接点下面按钮下载到手机本地再看</div>
+
+    <!-- download 属性会触发浏览器直接下载 -->
+    <a class="btn" href="jiaocheng.mp4" download="jiaocheng.mp4">下载视频到本地</a>
   </div>
-
-  <script>
-    const v = document.getElementById('v');
-    const tip = document.getElementById('tip');
-
-    v.addEventListener('error', function () {
-      tip.textContent = '视频加载失败：可能是编码不兼容（需 H.264）或文件过大/路径不对。';
-    });
-
-    v.addEventListener('stalled', function () {
-      tip.textContent = '加载卡住了，可能是网络较慢或文件过大，可尝试直接打开文件。';
-    });
-
-    v.addEventListener('waiting', function () {
-      tip.textContent = '缓冲中……';
-    });
-
-    v.addEventListener('canplay', function () {
-      tip.textContent = '视频已准备好，点击播放。';
-    });
-  </script>
 </body>
 </html>
